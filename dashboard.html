@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 900px; margin: 30px auto; font-family: Arial, sans-serif;">
+    <h2>Bem-vindo, {{ g.usuario.nome or g.usuario.username }}! 👋</h2>
+    <p>Painel de Gestão de Séries</p>
+    <div style="margin: 20px 0; display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="{{ url_for('main.cadastrar_serie') }}" style="background:#10b981;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;font-weight:bold;">+ Cadastrar Nova Série</a>
+        <a href="{{ url_for('main.cadastrar_avaliacao') }}" style="background:#4f46e5;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;font-weight:bold;">+ Nova Avaliação</a>
+    </div>
+    <h3>Séries Cadastradas</h3>
+    <table class="data-table"><tr><th>ID</th><th>Título</th><th>Gênero</th><th>Temporadas</th><th>Ações</th></tr>
+    {% for s in series %}<tr><td>{{ s.id }}</td><td>{{ s.titulo }}</td><td>{{ s.genero }}</td><td>{{ s.temporadas }}</td><td><a href="{{ url_for('main.editar_serie',id=s.id) }}">Editar</a><form method="POST" action="{{ url_for('main.remover_serie',id=s.id) }}" class="inline-form" onsubmit="return confirm('Tem certeza que deseja remover esta série?');"><button class="link-danger">Remover</button></form></td></tr>
+    {% else %}<tr><td colspan="5">Nenhuma série cadastrada ainda.</td></tr>{% endfor %}</table>
+    <h3 style="margin-top:30px;">Minhas Avaliações</h3>
+    <table class="data-table"><tr><th>Série</th><th>Nota</th><th>Comentário</th><th>Ações</th></tr>
+    {% for a in avaliacoes %}<tr><td>{{ a.serie_titulo }}</td><td>{{ '%.1f'|format(a.nota) }}</td><td>{{ a.comentario }}</td><td><a href="{{ url_for('main.editar_avaliacao',id=a.id) }}">Editar</a><form method="POST" action="{{ url_for('main.remover_avaliacao',id=a.id) }}" class="inline-form" onsubmit="return confirm('Remover esta avaliação?');"><button class="link-danger">Remover</button></form></td></tr>
+    {% else %}<tr><td colspan="4">Nenhuma avaliação cadastrada ainda.</td></tr>{% endfor %}</table>
+    <form method="POST" action="{{ url_for('auth.logout') }}" style="margin-top:25px;"><button class="btn-logout">Sair da Conta</button></form>
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div style="max-width:340px;margin:40px auto;padding:25px;background:white;border-radius:8px;"><h2>Entrar no Sistema</h2>
+<form method="POST"><label>Usuário</label><input type="text" name="username" value="{{ ultimo_usuario }}" required style="width:100%;padding:9px;margin:8px 0 14px;"><label>Senha</label><input type="password" name="password" required style="width:100%;padding:9px;margin:8px 0 16px;"><button class="btn-primary" style="width:100%;">Entrar</button></form>
+<p><a href="{{ url_for('auth.register') }}">Criar nova conta</a></p><small>Usuário de teste: admin | Senha: admin123</small></div>{% endblock %}

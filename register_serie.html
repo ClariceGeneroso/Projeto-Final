@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 400px; margin: 40px auto; font-family: Arial; background: white; padding: 25px; border-radius: 8px; border: 1px solid #ddd;">
+    <h2>Cadastrar Nova Série</h2>
+    <form method="POST">
+        <label>Título:</label><br><input type="text" name="titulo" required style="width: 100%; padding: 8px; margin: 5px 0 15px 0;"><br>
+        <label>Gênero:</label><br><input type="text" name="genero" required style="width: 100%; padding: 8px; margin: 5px 0 15px 0;"><br>
+        <label>Temporadas:</label><br><input type="number" name="temporadas" min="1" required style="width: 100%; padding: 8px; margin: 5px 0 20px 0;"><br>
+        <button type="submit">Salvar Série</button>
+    </form>
+    <p><a href="{{ url_for('main.dashboard') }}">Voltar</a></p>
+</div>
+{% endblock %}
